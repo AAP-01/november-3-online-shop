@@ -30,7 +30,7 @@ It also doesn't show that comment when I call showInfo().
 one star. Same for a 5 star rating comment.
 
 6. addComment() specifies that only ratings 1-5 are. Adding a rating of 6 correctly gets rejected. 
-When I add a rating of 0 (below the minimum) however, the program returns still  true and adds 
+When I add a rating of 0 (below the minimum) however, the program still returns true and adds 
 a comment with a rating of 0, which shouldn't happen.
 
 7. upvoteComment() and downvoteComment() both work without error. Say a comment with no votes 
@@ -45,3 +45,13 @@ java.util.NoSuchElementException:
 null (in java.util.Araylist$ltr)
 
 Ideally, the program would simply return a message saying there aren't any comments.
+
+10. By changing the 0 in "return rating < 0 || rating > 5; to 1" in ratingInvalid(), the code 
+will now reject ratings below 1.
+
+I've added if(it.hasNext()) checking whether an item has comments. If there are no comments, 
+calling findMostHelpfulComment() will only return null instead of an error.
+
+11.
+Positive tests: steps 5, 7
+Negative steps: steps 4, 6, 9

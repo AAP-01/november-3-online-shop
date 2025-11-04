@@ -133,7 +133,9 @@ public class SalesItem
     public Comment findMostHelpfulComment()
     {
         Iterator<Comment> it = comments.iterator();
-        Comment best = it.next();
+        if(it.hasNext())
+        {
+            Comment best = it.next();
         while(it.hasNext()) {
             Comment current = it.next();
             if(current.getVoteCount() > best.getVoteCount()) {
@@ -141,6 +143,11 @@ public class SalesItem
             }
         }
         return best;
+        }
+        else
+        {
+           return null; 
+        }
     }
     
     /**
@@ -149,7 +156,7 @@ public class SalesItem
      */
     private boolean ratingInvalid(int rating)
     {
-        return rating < 0 || rating > 5;
+        return rating < 1 || rating > 5;
     }
     
     /**
